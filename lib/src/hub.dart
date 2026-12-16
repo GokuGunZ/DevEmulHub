@@ -73,7 +73,7 @@ class Hub {
       _serverErrors.remove(v.port);
     } on SocketException {
       _serverErrors[v.port] =
-          'La porta ${v.port} è usata da un altro programma.';
+          'Porta ${v.port} occupata o riservata da Windows.';
     }
   }
 
@@ -127,7 +127,7 @@ class Hub {
     if (!known.any((b) => b.name == branch)) {
       throw HubError('Il branch "$branch" non esiste più');
     }
-    final version = store.install(project, branch, port + 1);
+    final version = await store.install(project, branch, port + 1, isPortFree);
     await _serve(version);
     final current = _jobs[version.port]?.status;
     if (current != JobStatus.queued && current != JobStatus.building) {

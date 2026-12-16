@@ -18,6 +18,16 @@ const _mimeTypes = {
   'woff2': 'font/woff2',
 };
 
+/// False if [port] is taken, or in a range that Windows reserves for itself.
+Future<bool> isPortFree(int port) async {
+  try {
+    await (await ServerSocket.bind(InternetAddress.loopbackIPv4, port)).close();
+    return true;
+  } on SocketException {
+    return false;
+  }
+}
+
 /// Listens on loopback only, on both IPv4 and IPv6 because `localhost` may
 /// resolve to either.
 Future<List<HttpServer>> listenLocal(

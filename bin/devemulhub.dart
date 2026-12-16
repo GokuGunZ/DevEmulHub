@@ -24,7 +24,8 @@ Future<void> main(List<String> args) async {
       await startHubServer(hub, _webDir());
     } on SocketException {
       if (!await _isHub(url)) {
-        throw HubError('La porta $port è usata da un altro programma.');
+        throw HubError('La porta $port è occupata o riservata da Windows. '
+            'Il README spiega come cambiarla.');
       }
       await openChrome(url, store.chromeProfile);
       exit(0);

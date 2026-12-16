@@ -1,6 +1,9 @@
 # Compiles DevEmulHub, installs it in the data folder and creates a desktop shortcut.
 # Safe to run again after changes: projects, builds and sessions are kept.
-param([string]$Root = (Join-Path $HOME 'DevEmulHub'))
+param(
+    [string]$Root = (Join-Path $HOME 'DevEmulHub'),
+    [int]$Port = 8800
+)
 
 $ErrorActionPreference = 'Stop'
 $binDir = Join-Path $Root 'bin'
@@ -28,7 +31,7 @@ try {
 $shortcutPath = Join-Path ([Environment]::GetFolderPath('Desktop')) 'DevEmulHub.lnk'
 $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
 $shortcut.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-$shortcut.Arguments = "-NoProfile -WindowStyle Hidden -Command `"& '$exe' '--root=$Root'`""
+$shortcut.Arguments = "-NoProfile -WindowStyle Hidden -Command `"& '$exe' '--root=$Root' '--port=$Port'`""
 $shortcut.WorkingDirectory = $Root
 $shortcut.IconLocation = $icon
 $shortcut.WindowStyle = 7

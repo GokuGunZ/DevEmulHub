@@ -96,7 +96,8 @@ build, e anche se fallisce.
 
 | Problema | Soluzione |
 |---|---|
-| "La porta ... è usata da un altro programma" | Chiudi il programma che la occupa. L'hub usa la 8800 e le versioni quelle successive. |
+| "La porta ... è occupata o riservata da Windows" all'avvio | Chiudi il programma che la occupa, oppure reinstalla l'hub su un'altra porta: `install.ps1 -Port 9800`. I branch già aggiunti tengono la loro. |
+| "Porta ... occupata o riservata" su un branch | Windows riserva blocchi di porte che cambiano nel tempo: riavvia il PC. Vedi quelli attuali con `netsh interface ipv4 show excludedportrange protocol=tcp`. |
 | "File mancante" durante la build | Controlla i percorsi in `files`. |
 | La build fallisce | Leggi il log, poi prova `flutter build web` su quel branch nel tuo progetto. |
 | Un branch non compare | Premi **Controlla**. Con un URL, verifica che sia stato pubblicato. |

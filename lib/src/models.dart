@@ -124,7 +124,9 @@ class Store {
     temp.renameSync(_stateFile.path);
   }
 
-  Version install(Project project, String branch, int firstPort) {
+  /// New branches get the first port from [firstPort] that [isFree] accepts.
+  Future<Version> install(Project project, String branch, int firstPort,
+      Future<bool> Function(int) isFree) async {
     for (final v in versions) {
       if (v.project == project.id && v.branch == branch) {
         v.installed = true;
@@ -134,7 +136,7 @@ class Store {
     }
     final used = versions.map((v) => v.port).toSet();
     var port = firstPort;
-    while (used.contains(port)) {
+    while (used.contains(port) || !await isFree(port)) {
       port++;
     }
     final version = Version(project: project.id, branch: branch, port: port);
