@@ -143,3 +143,7 @@ un `ProjectType` in `lib/src/project_type.dart`.
 - Aggiungere un progetto dall'interfaccia, incollando l'URL
 - Creare da un branch un'app dedicata, con la sua icona
 - Supportare altre tecnologie oltre a Flutter
+
+## Licenza
+
+Distribuito con licenza [MIT](LICENSE).
