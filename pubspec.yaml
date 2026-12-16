@@ -1,0 +1,6 @@
+name: devemulhub
+description: Local hub to build, keep and open several branches of web-capable apps.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.5.0

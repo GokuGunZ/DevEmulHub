@@ -1,0 +1,17 @@
+[
+  {
+    "id": "app-da-github",
+    "name": "App da GitHub",
+    "type": "flutter",
+    "source": "https://github.com/utente/app.git"
+  },
+  {
+    "id": "app-locale",
+    "name": "App da una cartella locale",
+    "type": "flutter",
+    "source": "C:/percorso/del/progetto",
+    "files": {
+      "assets/.env": "C:/percorso/del/progetto/assets/.env"
+    }
+  }
+]

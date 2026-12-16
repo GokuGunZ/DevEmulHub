@@ -1,0 +1,22 @@
+# Dart
+.dart_tool/
+build/
+*.exe
+
+# Personal settings and hub data, if the data folder is kept in here.
+# Share projects.example.json instead.
+/projects.json
+/state.json
+/state.json.tmp
+/repos/
+/work/
+/builds/
+/chrome-profile/
+.env
+.env.*
+!.env.example
+
+# Editors
+.idea/
+.vscode/
+*.iml

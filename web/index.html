@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevEmulHub</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <header>
+      <h1>DevEmulHub</h1>
+      <button id="refresh" class="quiet" title="Cerca nuovi commit">Controlla</button>
+    </header>
+    <nav id="projects"></nav>
+  </aside>
+  <main>
+    <div id="toolbar">
+      <button id="toggle" class="quiet" title="Mostra o nascondi l'elenco" aria-label="Mostra o nascondi l'elenco">☰</button>
+      <div id="heading"></div>
+      <div id="actions"></div>
+    </div>
+    <div id="stage">
+      <p id="message"></p>
+      <pre id="log" hidden></pre>
+    </div>
+  </main>
+
+  <dialog id="picker">
+    <form method="dialog">
+      <h2 id="picker-title"></h2>
+      <input id="filter" type="search" placeholder="Filtra i branch" aria-label="Filtra i branch" autocomplete="off">
+      <div id="branches"></div>
+      <button value="close">Chiudi</button>
+    </form>
+  </dialog>
+  <div id="toast" role="alert" hidden></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
